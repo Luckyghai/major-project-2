@@ -1,0 +1,17 @@
+drain3
+pandas
+numpy
+scikit-learn
+pyarrow
+sentence-transformers
+faiss-cpu
+ollama
+pydantic
+pyyaml
+docker
+fastapi
+python-multipart
+uvicorn
+matplotlib
+tqdm
+pytest

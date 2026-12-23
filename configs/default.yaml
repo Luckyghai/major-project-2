@@ -1,0 +1,29 @@
+seed: 42
+parsing:
+  sim_th: 0.4
+  depth: 4
+  max_children: 100
+windows:
+  hdfs: block
+  bgl_size: 100
+  bgl_step: 100
+  sandbox_seconds: 15
+detection:
+  n_estimators: 200
+  threshold_percentile: 97
+  sandbox_threshold_percentile: 99
+retrieval:
+  model: sentence-transformers/all-MiniLM-L6-v2
+  k: 3
+llm:
+  model: qwen2.5:7b-instruct
+  temperature: 0
+  num_ctx: 8192
+context:
+  max_lines: 30
+  max_line_chars: 200
+  top_templates: 8
+safety:
+  min_confidence: 0.70
+  max_actions: 2
+  cooldown_seconds: 120

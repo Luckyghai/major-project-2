@@ -1,0 +1,17 @@
+.DS_Store
+**/.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/runs/*
+!data/runs/.gitkeep
+data/audit.jsonl
+reports/*.csv
+reports/*.md
+reports/*.png
+!reports/.gitkeep

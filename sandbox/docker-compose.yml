@@ -1,0 +1,27 @@
+name: sandbox
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: pw
+      POSTGRES_DB: shop
+    restart: "no"
+  app:
+    build: ./app
+    depends_on:
+      - db
+    mem_limit: 256m
+    memswap_limit: 256m
+    tmpfs:
+      - /tmp/cache:size=64m
+    ports:
+      - "8000:8000"
+    restart: "no"
+  loadgen:
+    image: curlimages/curl
+    depends_on:
+      - app
+    entrypoint:
+      - sh
+      - -c
+      - "while true; do curl -s -m 5 http://app:8000/work > /dev/null; sleep 0.5; done"
